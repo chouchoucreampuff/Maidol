@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=Quicksand:wght@600;700&display=swap');
 /* ============================================================
    メイドル公式サイト v4
    パステルファンタジー × アイドル × トランプ × メイド
@@ -14,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'M PLUS Rounded 1c',sans-serif;color:var(--ink);
+  font-family:'Noto Sans JP',sans-serif;font-weight:500;color:var(--ink);
   line-height:1.75;overflow-x:hidden;
   background:
     radial-gradient(ellipse 70% 40% at 8% 0%,rgba(255,211,230,.55),transparent 60%),
@@ -610,3 +610,184 @@ footer .flinks a:hover{color:var(--pink)}
 .cast.small .mochi img{height:clamp(120px,19vw,210px)}
 .cast.small .mochi figcaption{background:linear-gradient(180deg,#ff9ec4,var(--pink))}
 @media(max-width:600px){.cast.small .mochi img{height:30vw}}
+
+/* ============================================================
+   v5 ビジュアルリニューアル
+   白基調の淡いパステル / トランプをデザインシステムに
+   濃いピンクは主CTAと要所のアクセントのみ
+   ============================================================ */
+:root{
+  --milk:#fffdfb; --baby-pink:#ffd9e8; --pink:#ff8fbc; --deep:#d14d8d;
+  --ink:#5c4353; --muted:#a48797; --shadow:0 16px 38px rgba(120,80,105,.13);
+  --shadow-s:0 6px 18px rgba(120,80,105,.10);
+}
+body{background:
+  radial-gradient(ellipse 60% 34% at 6% 0%,rgba(255,217,232,.5),transparent 62%),
+  radial-gradient(ellipse 52% 30% at 96% 10%,rgba(207,232,255,.45),transparent 62%),
+  radial-gradient(ellipse 48% 30% at 50% 108%,rgba(220,255,238,.45),transparent 62%),
+  linear-gradient(180deg,#fffafc,#fffdfb 36%,#fdf8fc)}
+body::before{color:rgba(255,160,198,.05)}
+h1,h2,h3,.btn,.welcome,.catch,.cast figcaption,.hero-mochi figcaption,.nav nav a,
+.sec-head .sub,.page-head .sub,.tab,.profile .tag,.qno,.banner .go,.door .go,
+.sns-card b,.post b,footer p,.news-tag,.news-go,.ep .line,.jewel p{
+  font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+.suits,.fcard,.tcard .mark,.pillar .suit,.door-corner,.sys-suit,.open,.news-date,.handle{
+  font-family:'Quicksand','Zen Maru Gothic',sans-serif}
+p,li,.profile dd,.terms{font-weight:500}
+.sec-head h2,.page-head h1{font-weight:900;letter-spacing:.02em;color:#8a4a6b}
+.sec-head h2 .hl{background:linear-gradient(92deg,#ff7fb0,#ffb26b)}
+header{background:rgba(255,253,251,.88)}
+.nav nav a{background:transparent}
+.nav nav a:hover{background:#fff;border-color:#ffe0ee}
+.nav nav a.on{background:linear-gradient(180deg,#ffa8c9,#ff7fb0 55%,#e85d97)}
+.burger{background:linear-gradient(180deg,#ffa8c9,#ff7fb0)}
+
+/* --- HOME: メインビジュアル（キャラ主役・虹色アーチのステージ） --- */
+.hero{background:
+  radial-gradient(ellipse 44% 48% at 10% 14%,rgba(255,217,232,.85),transparent 66%),
+  radial-gradient(ellipse 40% 46% at 92% 8%,rgba(207,232,255,.85),transparent 66%),
+  radial-gradient(ellipse 52% 42% at 50% 114%,rgba(220,255,238,.9),transparent 66%),
+  linear-gradient(168deg,#fff3f8 0%,#f7f0ff 48%,#eef7ff 100%)}
+.hero-in{padding-top:40px}
+.logo{width:min(400px,72vw)}
+.welcome{color:#b05a84}
+.catch{background:linear-gradient(90deg,#ff7fb0,#ff9e6b);text-shadow:0 1.5px 0 rgba(190,80,120,.35)}
+.cast{max-width:1080px}
+.cast::before{ /* 虹色ホログラムのアーチ */
+  content:"";position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+  width:min(880px,94%);aspect-ratio:2/1;border-radius:999px 999px 0 0;z-index:0;
+  background:conic-gradient(from 270deg at 50% 100%,
+    rgba(255,182,213,.0) 0deg,rgba(255,182,213,.5) 18deg,rgba(255,236,180,.5) 42deg,
+    rgba(190,242,214,.5) 66deg,rgba(183,222,255,.5) 90deg,rgba(216,199,255,.5) 114deg,
+    rgba(255,182,213,.5) 138deg,rgba(255,182,213,0) 162deg);
+  -webkit-mask:radial-gradient(ellipse 100% 100% at 50% 100%,transparent 62%,#000 63%);
+          mask:radial-gradient(ellipse 100% 100% at 50% 100%,transparent 62%,#000 63%);
+}
+.cast::after{ /* ステージの床 */
+  content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+  width:min(960px,100%);height:64px;border-radius:50%;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,217,232,.55) 58%,transparent 72%);
+}
+.cast figure{z-index:1}
+.cast img{height:clamp(320px,44vw,540px)}
+.btn-ribbon{background:linear-gradient(180deg,#ffa8c9,#ff7fb0 48%,#e85d97)}
+.btn-ticket{border-color:#ffb8d2;color:#c25485}
+
+/* --- HOME: セクションのメリハリ（背景切替は淡く、余白で区切る） --- */
+section{padding:84px 0 34px}
+.band{padding:84px 0 64px}
+.band-pink{--bandc:#fff2f8;background:radial-gradient(circle,rgba(255,183,213,.28) 2.2px,transparent 2.8px) 0 0/30px 30px,linear-gradient(180deg,#fff7fb,#fff2f8)}
+.band-blue{--bandc:#eef6ff;background:repeating-linear-gradient(45deg,#f4faff 0 26px,#eef6ff 26px 52px)}
+.band-mint{--bandc:#effcf4;background:linear-gradient(180deg,#f4fdf7,#effcf4)}
+.band-lav{--bandc:#f6f1ff;background:linear-gradient(180deg,#faf6ff,#f6f1ff)}
+.sec-head{margin-bottom:46px}
+.sec-head .suits{color:#ff9ec4}
+
+/* ストーリー: 絵本の見開き＋カードのコーナー表記 */
+.story-feature,.triangle{outline-color:#f6d3e4;border-radius:36px}
+.story-art,.tri-art{background:
+  radial-gradient(circle,rgba(255,255,255,.9) 2.2px,transparent 2.8px) 0 0/28px 28px,
+  linear-gradient(160deg,#ffeef5,#fff8e6 72%)}
+.story-art::before,.tri-art::before{content:"♡";position:absolute;top:16px;left:20px;z-index:4;
+  font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.7rem;color:rgba(209,77,141,.4)}
+.story-art::after,.tri-art::after{content:"♢";position:absolute;bottom:14px;right:20px;z-index:4;
+  font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.7rem;color:rgba(245,140,40,.45);transform:rotate(180deg)}
+.story-body h3,.tri-body h2{font-weight:900;color:#8a4a6b}
+
+/* キャラカード: トランプのコーナー表記を両隅に */
+.tcard{border-radius:24px;padding:8px}
+.tcard::after{position:absolute;bottom:12px;right:15px;z-index:2;color:#fff;font-size:1.35rem;
+  font-family:'Quicksand',sans-serif;font-weight:700;transform:rotate(180deg);
+  text-shadow:1.5px 1.5px 0 rgba(0,0,0,.16)}
+.t-spoon::after{content:"♡"}.t-fork::after{content:"♠"}.t-hashi::after{content:"♣"}
+.t-knife::after{content:"♢"}.t-mochitora::after{content:"☆"}
+.t-spoon{background:linear-gradient(165deg,#ffb3c6,#ff8fab)}
+.t-fork{background:linear-gradient(165deg,#a9ccff,#7db4ff)}
+.t-hashi{background:linear-gradient(165deg,#bfe3a1,#93c96e)}
+.t-knife{background:linear-gradient(165deg,#ffd09a,#ffba66)}
+.t-mochitora{background:linear-gradient(165deg,#ffe0ee,#ffb8d2)}
+.tcard h3{font-weight:900}
+.t-spoon h3{color:var(--red)}.t-fork h3{color:var(--blue)}.t-hashi h3{color:var(--green)}
+.t-knife h3{color:#e08a1e}.t-mochitora h3{color:var(--deep)}
+
+/* ゲーム紹介: キャラ絵入りの3カード */
+.pillar{padding:26px 26px 30px;overflow:hidden}
+.pillar-img{height:210px;width:auto;margin:2px auto 0;object-fit:contain;
+  filter:drop-shadow(0 10px 12px rgba(120,80,105,.2))}
+.pillar .suit{position:absolute;top:22px;right:24px;font-size:2.2rem;opacity:.85}
+.pillar h3{font-weight:900}
+.pillar.cafe h3{color:var(--red)}.pillar.dress h3{color:var(--blue)}.pillar.live h3{color:#e08a1e}
+
+/* 診断・おみくじ: 淡色バナー＋めくるようなホバー */
+.banner a{color:var(--ink);border-radius:32px}
+.banner .b-diag{background:radial-gradient(circle,rgba(255,255,255,.75) 2.4px,transparent 3px) 0 0/28px 28px,
+  linear-gradient(125deg,#ffe3ef,#ffc9dd 78%)}
+.banner .b-omi{background:repeating-linear-gradient(-45deg,#e3f0ff 0 30px,#d3e6ff 30px 60px)}
+.banner h3{font-weight:900;text-shadow:2px 2px 0 rgba(255,255,255,.85)}
+.banner .b-diag h3{color:#b03a6e}.banner .b-omi h3{color:#3a5fc0}
+.banner p{color:#7a5a6c}
+.banner .go{color:#fff;background:linear-gradient(180deg,#ffa8c9,#ff7fb0);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 8px 18px rgba(232,93,151,.38)}
+.banner .b-omi .go{background:linear-gradient(180deg,#8fc0ff,#5a8fe8);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 8px 18px rgba(90,143,232,.38)}
+.banner a::after{ /* ホログラムの光が走る */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .7s ease}
+.banner a:hover::after{transform:translateX(120%)}
+.banner a:hover{transform:translateY(-6px) rotate(-.6deg)}
+.banner .burst{background:#fff0b8;color:#b03a6e}
+
+/* NEWS: 日付・タグ・内容・導線の4カラム */
+.news{outline-color:#e3d4ff}
+.news-row{display:grid;grid-template-columns:92px auto 1fr auto;gap:16px}
+.news-date{font-weight:700;color:var(--muted);font-size:.92rem;white-space:nowrap}
+.news-tag{background:linear-gradient(135deg,#ff9ec4,#ff7fb0)}
+.news-tag.tag-blue{background:linear-gradient(135deg,#a9ccff,#7db4ff)}
+
+/* SNSカード */
+.sns-card img{outline-color:#ffe0ee}
+.sns-card .handle{font-size:.9rem}
+
+/* --- 下層ページへ共通デザイン適用 --- */
+.page-head{padding:64px 0 10px}
+.page-head h1{color:#8a4a6b}
+.ep{border-radius:30px}
+.ep::before{position:absolute;top:18px;left:22px;font-family:'Quicksand',sans-serif;
+  font-weight:700;font-size:1.5rem;color:var(--epc);opacity:.55}
+.ep.pink::before{content:"♡"}.ep.blue::before{content:"♠"}
+.ep.green::before{content:"♣"}.ep.orange::before{content:"♢"}
+.ep h3{padding-left:34px;font-weight:900}
+.sys{outline-color:#ecd28f}
+.sys-art img{height:380px}
+.door{transition:transform .35s ease}
+.door:hover{transform:translateY(-8px) rotateY(7deg) rotate(-.5deg)}
+.door::after{content:"";position:absolute;inset:0;border-radius:30px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.5) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .7s ease}
+.door:hover::after{transform:translateX(120%)}
+.panel,.profile,.sns-box{outline-color:#f6d3e4}
+.profile .tag{font-weight:700}
+.answer{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif}
+footer{background:repeating-conic-gradient(#fff0f6 0 25%,#fffafc 0 50%) 0 0/46px 46px}
+footer::before{background:radial-gradient(circle at 12px 24px,transparent 13px,#fff2f8 14px) 0 0/24px 18px repeat-x}
+
+/* --- レスポンシブ（v5上書き分の調整） --- */
+@media(max-width:900px){
+  section{padding:62px 0 26px}.band{padding:66px 0 50px}
+  .pillar-img{height:200px}
+}
+@media(max-width:600px){
+  .hero-in{padding-top:28px}
+  .logo{width:min(320px,78vw)}
+  .cast img{height:54vw}
+  .news-row{grid-template-columns:auto 1fr;gap:8px 12px}
+  .news-date{grid-column:1}.news-tag{grid-column:2;justify-self:start}
+  .news-text{grid-column:1/-1}.news-go{grid-column:1/-1}
+  .pillar-img{height:190px}
+  .ep h3{padding-left:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .banner a::after,.door::after{display:none}
+  .banner a:hover,.door:hover{transform:none}
+}
