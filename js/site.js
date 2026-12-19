@@ -1,11 +1,11 @@
 "use strict";
 const ASSETS="https://chouchoucreampuff.github.io/maidol-official/assets/";
 const CHARS={
- spoon:{name:"すぷーん",full:"すぷーん／蘭莉 澄香",en:"SPOON / SUMIKA RANRI",mark:"♡",tag:"レッド担当",color:"#e43750",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
- fork:{name:"ふぉーく",full:"ふぉーく／加藤 文乃",en:"FORK / FUMINO KATO",mark:"♤",tag:"ブルー担当",color:"#3278eb",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
- hashi:{name:"はし",full:"はし／橋本 はづき",en:"HASHI / HAZUKI HASHIMOTO",mark:"♧",tag:"グリーン担当",color:"#4a7a2e",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
- knife:{name:"ないふ",full:"ないふ／刀根 夏芽",en:"KNIFE / NATSUME TONE",mark:"♢",tag:"オレンジ担当",color:"#f58c28",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
- mochitora:{name:"もちとら",full:"もちとら",en:"MOCHITORA",mark:"☆",tag:"メイドルのマスコット",color:"#ff6fae",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
+ spoon:{name:"すぷーん",real:"蘭莉 澄香",line:"優しさひとさじ、すぷーんです♪",suit:"♥",suitCls:"suit-red",colorL:"#ffb3c8",tag:"レッド担当",color:"#f2607e",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
+ fork:{name:"ふぉーく",real:"加藤 文乃",line:"ときめきひとくち、ふぉーくです！",suit:"♠",suitCls:"suit-blue",colorL:"#a8d8ff",tag:"ブルー担当",color:"#4a90e8",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
+ hashi:{name:"はし",real:"橋本 はづき",line:"ほっこりひといき、はしです。",suit:"♣",suitCls:"suit-green",colorL:"#b8ecc8",tag:"グリーン担当",color:"#4fae7e",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
+ knife:{name:"ないふ",real:"刀根 夏芽",line:"元気をひときれ、ないふで〜す！",suit:"♦",suitCls:"suit-orange",colorL:"#ffd3a3",tag:"オレンジ担当",color:"#f59a4a",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
+ mochitora:{name:"もちとら",real:"",line:"",suit:"♥",suitCls:"suit-red",colorL:"#ffb3d1",tag:"メイドルのマスコット",color:"#ff8fb8",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
 };
 /* menu */
 const burger=document.querySelector(".burger"),navEl=document.querySelector(".nav nav");
@@ -14,12 +14,16 @@ if(burger)burger.addEventListener("click",()=>{const o=navEl.classList.toggle("o
 const tabs=document.querySelectorAll(".tab[data-ch]");
 if(tabs.length){
  const show=key=>{const c=CHARS[key];if(!c)return;
-  tabs.forEach(t=>t.classList.toggle("on",t.dataset.ch===key));
-  document.querySelector(".profile").style.setProperty("--ch",c.color);
-  const art=document.getElementById("p-art");art.style.background=`linear-gradient(180deg,${c.color}14,#fff 80%)`;
+  tabs.forEach(t=>{t.classList.toggle("on",t.dataset.ch===key);t.style.setProperty("--ch",CHARS[t.dataset.ch].color);});
+  const prof=document.querySelector(".profile");
+  prof.style.setProperty("--ch",c.color);prof.style.setProperty("--ch-l",c.colorL);
+  const art=document.getElementById("p-art");art.style.background=`linear-gradient(180deg,${c.colorL}66,#fff 84%)`;
+  const suit=document.getElementById("p-suit");suit.textContent=c.suit;suit.className="suit "+c.suitCls;
+  document.getElementById("p-line").textContent=c.line;
   document.getElementById("p-img").src=ASSETS+key+".png";
   document.getElementById("p-img").alt=c.name;
-  document.getElementById("p-name").textContent=c.mark+" "+c.full;
+  document.getElementById("p-name").textContent=c.name;
+  document.getElementById("p-full").textContent=c.real;
   const tag=document.getElementById("p-tag");tag.textContent=c.tag;tag.style.background=c.color;
   document.getElementById("p-desc").textContent=c.desc;
   [["p-grade",c.grade],["p-club",c.club],["p-birthday",c.birthday],["p-color",c.col],["p-food",c.food],["p-hobby",c.hobby],["p-fav",c.fav]].forEach(([id,v])=>document.getElementById(id).textContent=v);
@@ -62,13 +66,13 @@ if(diagStart){
   const key=Object.keys(score).sort((a,b)=>score[b]-score[a])[0];
   const c=CHARS[key],d=DIAG[key];
   document.getElementById("r-img").src=ASSETS+key+".png";
-  document.getElementById("r-name").textContent=c.mark+" "+c.name+"タイプ！";
+  document.getElementById("r-name").textContent=c.name+"タイプ！";
   document.getElementById("r-name").style.color=c.color;
   document.getElementById("r-catch").textContent=d.catch;
   document.getElementById("r-desc").textContent=d.desc;
   document.getElementById("r-msg").textContent=d.msg;
   document.getElementById("r-link").href="characters.html?ch="+key;
-  document.getElementById("r-share").href="https://x.com/intent/tweet?text="+encodeURIComponent("メイドル診断の結果は「"+c.name+"タイプ」でした♡ あなたにぴったりのメイドルは？ #メイドル");
+  document.getElementById("r-share").href="https://x.com/intent/tweet?text="+encodeURIComponent("メイドル診断の結果は「"+c.name+"タイプ」でした♡ あなたにぴったりのメイドルは？ #もきゅドル");
   quiz.hidden=true;result.hidden=false;window.scrollTo({top:0,behavior:"smooth"});};
  const start=()=>{cur=0;answers=[];hero.hidden=true;result.hidden=true;quiz.hidden=false;render();};
  diagStart.addEventListener("click",start);
@@ -78,41 +82,18 @@ if(diagStart){
   if(cur>=QUESTIONS.length)finish();else render();}));
  document.getElementById("diag-back").addEventListener("click",()=>{if(cur>0){cur--;render();}});
 }
-/* omikuji */
-const OMI_CHARS=[
- ["spoon","すぷーん",["やさしい気持ちを大切にすると、すてきな一日になりそう♡","誰かの笑顔が、あなた自身の幸せにつながるかも！","今日は思いやりの気持ちを忘れずに過ごしてみてね♡"]],
- ["fork","ふぉーく",["好きなものへのときめきを大切にしてね♤","自分らしさを忘れなければ、きっといいことがあるはず！","今日は自分の「好き！」に素直になってみよう♤"]],
- ["hashi","はし",["落ち着いて考えれば、きっといい答えが見つかるよ♧","焦らず一歩ずつ進むことが、幸運につながりそう。","自分で納得できる選択を大切にしてね♧"]],
- ["knife","ないふ",["気になったことには、思い切って挑戦してみよう！","楽しい予感がしたら、迷わず一歩踏み出してみてね♢","今日はいつもより少し大胆に行動するといいかも！"]],
- ["mochitora","もちとら",["おいしいものを食べて、ゆったり過ごすのが吉☆","頑張りすぎなくても大丈夫。休憩も大切だよ☆","今日は自分を甘やかして、のんびり過ごしてみてね☆"]]
-];
-const FORTUNES=[["大吉",["最高の運気！ 新しいことにも挑戦してみよう！","うれしい出来事が期待できそう。笑顔を忘れずに♡"]],
-["中吉",["いい流れがやってきそう。前向きな気持ちで過ごしてね！","いつもの努力が実を結ぶかも。自信を持って進もう♡"]],
-["小吉",["小さな幸せを見つけられそう。身近なことに目を向けて♡","何気ない一日にも、うれしい発見があるかも！"]],
-["吉",["穏やかに過ごせそうな日。いつも通りがいちばん！","身近な人への感謝を忘れずに過ごしてみてね♡"]],
-["末吉",["これから運気が上向く予感。焦らず進んでいこう！","今は準備のとき。少しずつ進めば大丈夫♡"]]];
-const MENUS=[["いちごのショートケーキ","甘いものを食べて、ほっとひと息♡"],["ふわふわオムライス","ほっとするおいしさで元気をチャージ！"],["カラフルクリームソーダ","キラキラ気分で一日を楽しもう☆"],["とろとろプリン","なめらかな甘さで癒やされよう♡"],["もちもちパンケーキ","好きなトッピングをのせて楽しんで！"],["おにぎりセット","しっかり食べて、元気に過ごそう！"],["チョコレートパフェ","今日はちょっと贅沢な気分を味わって♡"],["あったかココア","ひと息ついて、心もぽかぽかに☆"]];
-const omiBtn=document.getElementById("omi-draw");
-if(omiBtn){
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- const draw=()=>{const c=pick(OMI_CHARS),f=pick(FORTUNES),m=pick(MENUS);
-  document.getElementById("omi-hero").hidden=true;
-  document.getElementById("omi-result").hidden=false;
-  document.getElementById("o-fortune").textContent=f[0];
-  document.getElementById("o-img").src=ASSETS+c[0]+".png";
-  document.getElementById("o-name").textContent=c[1];
-  document.getElementById("o-msg").textContent=pick(c[2])+" "+pick(f[1]);
-  document.getElementById("o-menu").textContent=m[0];
-  document.getElementById("o-menu-c").textContent=m[1];
-  document.getElementById("o-share").href="https://x.com/intent/tweet?text="+encodeURIComponent("今日のメイドルおみくじは「"+f[0]+"」！ "+c[1]+"と一緒に運試し♡ #メイドル");
-  window.scrollTo({top:0,behavior:"smooth"});};
- omiBtn.addEventListener("click",draw);
- document.getElementById("omi-retry").addEventListener("click",draw);
-}
-
 /* scroll reveal */
 const rvEls=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window&&rvEls.length){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
  rvEls.forEach(el=>io.observe(el));
 }else rvEls.forEach(el=>el.classList.add("in"));
+
+/* sparkle particles */
+(function(){const box=document.createElement("div");box.className="sparkles";box.setAttribute("aria-hidden","true");
+ const glyphs=["✦","✧","♥"];
+ for(let i=0;i<26;i++){const el=document.createElement("i");el.textContent=glyphs[i%3];
+  el.style.left=(Math.random()*98)+"vw";el.style.top=(Math.random()*96)+"vh";
+  el.style.fontSize=(9+Math.random()*13)+"px";el.style.animationDelay=(Math.random()*3.4)+"s";
+  el.style.animationDuration=(2.8+Math.random()*2.4)+"s";box.appendChild(el);}
+ document.body.prepend(box);})();

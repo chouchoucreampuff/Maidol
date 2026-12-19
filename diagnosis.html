@@ -2,15 +2,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff2fb"><meta name="description" content="10の質問で、あなたにぴったりのメイドルを診断！">
 <title>メイドル診断｜萌え萌え♡きゅ～と メイドル!!</title>
-<link rel="icon" href="https://chouchoucreampuff.github.io/maidol-official/assets/icon-mochitora.png"><link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"></a><button class="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button><nav><a href="index.html">トップ</a><a href="story.html">ストーリー</a><a href="characters.html">キャラクター</a><a href="game.html">ゲーム</a><a href="minigame.html">ミニゲーム</a><a href="sns.html">公式SNS</a></nav></div></header><main class="wrap"><div class="page-head"><div class="suits">♡</div><h1>メイドル診断</h1><p class="sub"><span class="nb">10の質問に答えてね！</span><br><span class="nb">あなたにぴったりの</span><span class="nb">メイドルはだれ？</span></p></div>
-<div class="panel" id="diag-hero"><div class="cast small">
-<figure class="back c-knife"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/knife.png" alt="ないふ"><figcaption>ないふ</figcaption></figure>
-<figure class="front c-fork"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/fork.png" alt="ふぉーく"><figcaption>ふぉーく</figcaption></figure>
-<figure class="mochi"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mochitora.png" alt="もちとら"><figcaption>もちとら</figcaption></figure>
-<figure class="front c-spoon"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/spoon.png" alt="すぷーん"><figcaption>すぷーん</figcaption></figure>
-<figure class="back c-hashi"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/hashi.png" alt="はし"><figcaption>はし</figcaption></figure>
+<link rel="icon" href="https://chouchoucreampuff.github.io/maidol-official/assets/icon-mochitora.png"><link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"></a><button class="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button><nav><a href="index.html">トップ</a><a href="story.html">ストーリー</a><a href="characters.html">キャラクター</a><a href="game.html">ゲーム</a><a href="minigame.html">ミニゲーム</a><a href="sns.html">公式SNS</a></nav></div></header><main class="wrap"><div class="page-head"><h1 class="grad-text">メイドル診断</h1>
+<p class="sub">10の質問に答えてね！ あなたにぴったりのメイドルはだれ？</p></div>
+<div class="panel" id="diag-hero"><div class="cast">
+<img class="back pos-knife" src="https://chouchoucreampuff.github.io/maidol-official/assets/knife.png" alt="ないふ">
+<img class="back pos-hashi" src="https://chouchoucreampuff.github.io/maidol-official/assets/hashi.png" alt="はし">
+<img class="front pos-fork" src="https://chouchoucreampuff.github.io/maidol-official/assets/fork.png" alt="ふぉーく">
+<img class="front pos-spoon" src="https://chouchoucreampuff.github.io/maidol-official/assets/spoon.png" alt="すぷーん">
+<img class="mochi" src="https://chouchoucreampuff.github.io/maidol-official/assets/mochitora.png" alt="もちとら">
 </div>
-<button class="btn btn-ribbon" id="diag-start" type="button"><span class="nb">診断スタート！♡</span></button><p style="margin-top:14px;color:var(--muted);font-size:.92rem">全10問・二択でかんたん診断♪</p></div>
+<button class="btn btn-neon" id="diag-start" type="button">診断スタート！♡</button>
+<p style="margin-top:14px;color:var(--ink-soft);font-size:.92rem">全10問・二択でかんたん診断♪</p></div>
 <div class="panel" id="diag-quiz" hidden><p class="qno" id="q-no"></p><div class="progress"><i id="q-bar"></i></div>
 <h2 class="qtext" id="q-text"></h2><div class="answers">
 <button class="answer" type="button"><span class="ab">A</span><span id="ans-a"></span></button>
@@ -19,8 +21,8 @@
 <div class="panel" id="diag-result" hidden><h2 class="qtext">あなたは……</h2>
 <div class="result-card"><img id="r-img" src="" alt=""><h3 id="r-name"></h3><p class="catch" id="r-catch"></p>
 <p class="rdesc" id="r-desc"></p><div class="msg"><p id="r-msg"></p></div></div>
-<p style="margin-top:20px;color:var(--muted);font-size:.92rem">どのメイドルも、あなたの中にいるかも？</p>
-<div class="actions"><button class="btn btn-ribbon" id="diag-retry" type="button"><span class="nb">もう一度診断する</span></button>
-<a class="btn btn-tag" id="r-share" href="#" target="_blank" rel="noopener">結果をXでシェア♡</a>
-<a class="btn btn-under" id="r-link" href="characters.html">キャラクター紹介を見る →</a></div></div></main><footer><div class="wrap"><img class="flogo" src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"><div class="flinks"><a href="story.html">ストーリー</a><a href="characters.html">キャラクター</a><a href="game.html">ゲーム</a><a href="diagnosis.html">メイドル診断</a><a href="omikuji.html">おみくじ</a><a href="sns.html">公式SNS</a><a href="terms.html">利用規約</a></div><small>© 2026 かとらりびより</small></div></footer>
+<p style="margin-top:20px;color:var(--ink-soft);font-size:.92rem">どのメイドルも、あなたの中にいるかも？</p>
+<div class="actions"><button class="btn" id="diag-retry" type="button">もう一度診断する</button>
+<a class="btn btn-sub" id="r-share" href="#" target="_blank" rel="noopener">結果をXでシェア♡</a>
+<a class="btn btn-white" id="r-link" href="characters.html">キャラクター紹介を見る →</a></div></div></main><footer><div class="wrap"><img class="flogo" src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"><div class="flinks"><a href="index.html">トップ</a><a href="story.html">ストーリー</a><a href="characters.html">キャラクター</a><a href="game.html">ゲーム</a><a href="diagnosis.html">メイドル診断</a><a href="minigame.html">ミニゲーム</a><a href="sns.html">公式SNS</a><a href="terms.html">利用規約</a></div><small>© 2026 かとらりびより</small></div></footer>
 <script src="js/site.js"></script></body></html>
