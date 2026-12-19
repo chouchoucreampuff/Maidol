@@ -16,7 +16,7 @@ if(tabs.length){
  const show=key=>{const c=CHARS[key];if(!c)return;
   tabs.forEach(t=>t.classList.toggle("on",t.dataset.ch===key));
   document.querySelector(".profile").style.setProperty("--ch",c.color);
-  const art=document.getElementById("p-art");art.style.background=`radial-gradient(circle,${c.color}33 2.4px,transparent 3px) 0 0/28px 28px,linear-gradient(180deg,${c.color}30,#fff 78%)`;
+  const art=document.getElementById("p-art");art.style.background=`linear-gradient(180deg,${c.color}14,#fff 80%)`;
   document.getElementById("p-img").src=ASSETS+key+".png";
   document.getElementById("p-img").alt=c.name;
   document.getElementById("p-name").textContent=c.mark+" "+c.full;
