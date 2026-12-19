@@ -336,3 +336,107 @@ footer .flinks a:hover{color:var(--pink)}
  .tab img{width:60px;height:60px}.tab{font-size:.95rem;padding:8px 12px 6px}
  .pillar{flex-basis:100%}
 }
+
+/* ===== renewal v3: pastel fantasy x trump x maid ===== */
+:root{--lav:#b79ced;--baby:#8ec9f2;--mint:#8fd8b8;--gold:#e8b64c}
+body::before{content:"♡ ♠ ♢ ♣ ♡ ♠ ♢ ♣";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ font-size:64px;letter-spacing:120px;line-height:2.4;color:rgba(255,143,188,.07);word-break:break-all;overflow:hidden}
+.btn{position:relative;overflow:visible}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);pointer-events:none}
+.btn:hover::after{content:"✦";position:absolute;top:-14px;right:-6px;color:var(--gold);font-size:1.3rem;
+ animation:twinkle .7s ease-in-out infinite alternate;text-shadow:0 0 8px #ffe9a8}
+@keyframes twinkle{from{transform:scale(.7) rotate(-10deg)}to{transform:scale(1.25) rotate(15deg)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.band-lav{background:linear-gradient(180deg,#f1eaff,#fdf6ff);position:relative;padding:54px 0 60px;margin:40px 0}
+.band-lav::before,.band-lav::after{content:"";position:absolute;left:0;right:0;height:14px;
+ background:radial-gradient(circle at 12px 0,transparent 12px,#f1eaff 13px) 0 0/24px 14px repeat-x}
+.band-lav::before{top:-13px;transform:scaleY(-1)}.band-lav::after{bottom:-13px}
+.news{max-width:820px;margin:0 auto 34px;background:#fff;border:3px solid #fff;outline:2px dashed var(--lav);
+ border-radius:22px;box-shadow:0 10px 26px rgba(138,95,214,.18);overflow:hidden}
+.news-row{display:flex;align-items:center;gap:14px;padding:16px 20px;font-weight:700}
+.news-row+.news-row{border-top:2px dotted #ecd9ff}
+.news-row:hover{background:#fdf4ff}
+.news-tag{flex:none;background:linear-gradient(135deg,var(--pink),#ff9ec7);color:#fff;font-size:.8rem;font-weight:800;
+ padding:4px 14px;border-radius:999px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),0 3px 6px rgba(209,77,141,.3)}
+.news-tag.tag-blue{background:linear-gradient(135deg,var(--baby),#6fb3ec)}
+.news-text{flex:1}.news-go{flex:none;color:var(--deep);font-weight:800;white-space:nowrap}
+.banner-sg{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.banner-sg a{position:relative;border-radius:26px;padding:26px 26px 30px;overflow:hidden;min-height:210px;
+ border:4px solid #fff;box-shadow:0 14px 30px rgba(90,58,77,.18);transition:transform .2s}
+.banner-sg a:hover{transform:translateY(-5px) rotate(-.5deg)}
+.b-story{background:linear-gradient(120deg,#ffe3ef,#fff3d9)}
+.b-game{background:linear-gradient(120deg,#dff3ff,#e6fff2)}
+.banner-sg img{position:absolute;right:-14px;bottom:-18px;height:230px;width:auto;filter:drop-shadow(0 8px 10px rgba(90,58,77,.25))}
+.banner-sg h3{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;max-width:62%;line-height:1.45}
+.banner-sg p{font-weight:700;color:var(--muted);max-width:60%;margin:8px 0 16px}
+.banner-sg .go{display:inline-block;background:#fff;color:var(--deep);font-weight:800;padding:8px 20px;
+ clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);box-shadow:0 4px 10px rgba(209,77,141,.25)}
+/* game systems: jewel-box trump cards */
+.sys{display:grid;grid-template-columns:1fr 1.1fr;gap:0;margin:34px 0;background:#fff;border-radius:30px;overflow:hidden;
+ border:4px solid #fff;outline:3px solid var(--gold);box-shadow:0 18px 38px rgba(90,58,77,.16)}
+.sys:nth-of-type(even){direction:rtl}.sys:nth-of-type(even)>*{direction:ltr}
+.sys-art{position:relative;min-height:340px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sys-cafe .sys-art{background:radial-gradient(circle at 50% 30%,#fff,#ffe3ef 70%)}
+.sys-dress .sys-art{background:radial-gradient(circle at 50% 30%,#fff,#e3efff 70%)}
+.sys-live .sys-art{background:radial-gradient(circle at 50% 30%,#fff,#fff0d6 70%)}
+.sys-art img{height:360px;width:auto;filter:drop-shadow(0 10px 14px rgba(90,58,77,.28))}
+.sys-suit{position:absolute;top:14px;left:20px;font-size:3rem;color:rgba(209,77,141,.35);font-weight:800}
+.shot-note{position:absolute;right:14px;bottom:12px;background:rgba(255,255,255,.85);color:var(--muted);
+ font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px;border:1.5px dashed #e5b8d2}
+.sys-body{padding:38px 40px;align-self:center}
+.sys-body h3{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
+.sys-cafe h3{color:var(--red)}.sys-dress h3{color:var(--blue)}.sys-live h3{color:#e08a1e}
+.sys-body p{font-weight:700;font-size:1.05rem;margin-bottom:14px}
+.sys-body li{list-style:none;font-weight:700;color:var(--muted);padding:5px 0 5px 30px;position:relative}
+.sys-body li::before{content:"♡";position:absolute;left:2px;color:var(--pink)}
+.jewel{text-align:center;margin:48px auto 10px;max-width:760px;padding:38px 30px;border-radius:34px;
+ background:linear-gradient(135deg,#fff0f7,#eef6ff 55%,#eafff3);border:4px solid #fff;outline:3px solid var(--gold);
+ box-shadow:0 18px 38px rgba(90,58,77,.16)}
+.jewel-gem{font-size:2rem;color:var(--gold);text-shadow:0 0 14px #ffe9a8}
+.jewel p{font-size:clamp(1.3rem,3.4vw,1.8rem);font-weight:800;margin:8px 0 6px}
+.crown{color:var(--gold);margin-right:.15em;text-shadow:0 2px 0 #fff,0 0 12px #ffe9a8}
+/* mini game doors: big trump cards */
+.mini-doors{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:920px;margin:10px auto 30px}
+.door{position:relative;text-align:center;background:#fff;border-radius:28px;padding:34px 24px 36px;
+ border:4px solid #fff;outline:3px solid #f3c6dd;box-shadow:0 18px 38px rgba(90,58,77,.18);transition:transform .2s}
+.door:hover{transform:translateY(-6px) rotate(-1deg)}
+.door-omi{outline-color:#f5d9a8}
+.door img{height:300px;width:auto;margin:0 auto;filter:drop-shadow(0 10px 14px rgba(90,58,77,.28))}
+.door h3{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800;line-height:1.45;margin:12px 0 6px}
+.door-diag h3{color:var(--deep)}.door-omi h3{color:#e08a1e}
+.door p{font-weight:700;color:var(--muted);margin-bottom:18px}
+.door .go{display:inline-block;color:#fff;font-weight:800;padding:11px 30px;border-radius:999px;
+ background:linear-gradient(180deg,#ff9ec7,var(--pink));box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 6px 14px rgba(209,77,141,.4)}
+.door-omi .go{background:linear-gradient(180deg,#ffc46b,#f58c28);box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 6px 14px rgba(245,140,40,.4)}
+.door-corner{position:absolute;font-size:1.7rem;font-weight:800;line-height:1;color:var(--pink);text-align:center}
+.door-corner small{display:block;font-size:1rem}
+.door-omi .door-corner{color:#f58c28}
+.door-corner.tl{top:16px;left:18px}.door-corner.br{bottom:16px;right:18px;transform:rotate(180deg)}
+/* story: triangle cafe */
+.triangle{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:center;margin:6px 0 44px;
+ background:linear-gradient(120deg,#fff3f9,#fff8ec);border:4px solid #fff;outline:3px solid #f3c6dd;
+ border-radius:34px;box-shadow:0 18px 38px rgba(90,58,77,.16);overflow:hidden}
+.tri-art{position:relative;min-height:400px}
+.tri-art img{position:absolute;bottom:-24px;width:auto;filter:drop-shadow(0 10px 14px rgba(90,58,77,.28))}
+.tri-spoon{left:2%;height:410px;z-index:2}.tri-fork{right:2%;height:410px;z-index:2}
+.tri-mochi{left:50%;transform:translateX(-50%);height:250px;z-index:3;bottom:-10px}
+.tri-body{padding:38px 40px 38px 6px}
+.tri-body h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;line-height:1.5;margin-bottom:14px}
+.tri-body p{font-weight:700;margin-bottom:12px}
+/* character page color theme */
+.profile{border-top:10px solid var(--ch,#ff6fae)}
+#p-name{color:var(--ch,#d14d8d)}
+@media(max-width:860px){
+ .banner-sg,.mini-doors{grid-template-columns:1fr}
+ .sys,.triangle{grid-template-columns:1fr}
+ .sys:nth-of-type(even){direction:ltr}
+ .sys-art{min-height:300px}.sys-art img{height:330px}
+ .sys-body{padding:26px 26px 32px}
+ .tri-art{min-height:330px}.tri-spoon,.tri-fork{height:340px}.tri-mochi{height:200px}
+ .tri-body{padding:6px 26px 32px}
+ .banner-sg img{height:190px;opacity:.95}
+ .news-row{flex-wrap:wrap}
+}

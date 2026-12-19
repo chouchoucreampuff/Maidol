@@ -15,6 +15,7 @@ const tabs=document.querySelectorAll(".tab[data-ch]");
 if(tabs.length){
  const show=key=>{const c=CHARS[key];if(!c)return;
   tabs.forEach(t=>t.classList.toggle("on",t.dataset.ch===key));
+  document.querySelector(".profile").style.setProperty("--ch",c.color);
   const art=document.getElementById("p-art");art.style.background=`radial-gradient(circle,${c.color}33 2.4px,transparent 3px) 0 0/28px 28px,linear-gradient(180deg,${c.color}30,#fff 78%)`;
   document.getElementById("p-img").src=ASSETS+key+".png";
   document.getElementById("p-img").alt=c.name;
@@ -108,3 +109,10 @@ if(omiBtn){
  omiBtn.addEventListener("click",draw);
  document.getElementById("omi-retry").addEventListener("click",draw);
 }
+
+/* scroll reveal */
+const rvEls=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window&&rvEls.length){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+ rvEls.forEach(el=>io.observe(el));
+}else rvEls.forEach(el=>el.classList.add("in"));
