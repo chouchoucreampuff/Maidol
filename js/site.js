@@ -15,10 +15,9 @@ const tabs=document.querySelectorAll(".tab[data-ch]");
 if(tabs.length){
  const show=key=>{const c=CHARS[key];if(!c)return;
   tabs.forEach(t=>t.classList.toggle("on",t.dataset.ch===key));
-  const art=document.getElementById("p-art");art.style.background=`linear-gradient(180deg,${c.color}22,#fff)`;
+  const art=document.getElementById("p-art");art.style.background=`radial-gradient(circle,${c.color}33 2.4px,transparent 3px) 0 0/28px 28px,linear-gradient(180deg,${c.color}30,#fff 78%)`;
   document.getElementById("p-img").src=ASSETS+key+".png";
   document.getElementById("p-img").alt=c.name;
-  document.getElementById("p-en").textContent=c.en;
   document.getElementById("p-name").textContent=c.mark+" "+c.full;
   const tag=document.getElementById("p-tag");tag.textContent=c.tag;tag.style.background=c.color;
   document.getElementById("p-desc").textContent=c.desc;

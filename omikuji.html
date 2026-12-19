@@ -2,18 +2,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff2fb"><meta name="description" content="今日のあなたにぴったりの運勢は？">
 <title>メイドルおみくじ｜萌え萌え♡きゅ～と メイドル!!</title>
-<link rel="icon" href="https://chouchoucreampuff.github.io/maidol-official/assets/icon-mochitora.png"><link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"></a>
-<button class="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
-<nav><a href="index.html">TOP<small>トップ</small></a><a href="characters.html">CHARACTER<small>キャラクター</small></a><a href="story.html">STORY<small>ストーリー</small></a><a href="diagnosis.html">WHICH MAIDOL?<small>メイドル診断</small></a><a href="omikuji.html" class=on>FORTUNE<small>おみくじ</small></a><a href="sns.html">OFFICIAL SNS<small>公式SNS</small></a></nav></div></header><main class="wrap"><div class="page-head"><p class="en">MAGICAL FORTUNE</p><h1>メイドルおみくじ</h1><p>今日のあなたにぴったりの運勢は？ メイドルと一緒に運試し♡</p></div>
-<div class="panel" id="omi-hero"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/logo.png" alt="萌え萌え♡きゅ〜と メイドル!!" style="width:min(420px,84%);margin:0 auto 10px">
-<div class="cast" style="max-width:520px;margin:0 auto"><figure class=""><img src="https://chouchoucreampuff.github.io/maidol-official/assets/knife.png" alt="ないふ"><figcaption>ないふ</figcaption></figure><figure class=""><img src="https://chouchoucreampuff.github.io/maidol-official/assets/fork.png" alt="ふぉーく"><figcaption>ふぉーく</figcaption></figure><figure class="mochi"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mochitora.png" alt="もちとら"><figcaption>もちとら</figcaption></figure><figure class=""><img src="https://chouchoucreampuff.github.io/maidol-official/assets/spoon.png" alt="すぷーん"><figcaption>すぷーん</figcaption></figure><figure class=""><img src="https://chouchoucreampuff.github.io/maidol-official/assets/hashi.png" alt="はし"><figcaption>はし</figcaption></figure></div>
-<button class="btn btn-main" id="omi-draw" type="button">おみくじを引く ♡</button><p style="margin-top:14px;color:var(--muted);font-weight:700">何が出るかはお楽しみ！</p></div>
-<div class="panel" id="omi-result" hidden><p class="qno">YOUR FORTUNE</p><p class="fortune" id="o-fortune"></p>
+<link rel="icon" href="https://chouchoucreampuff.github.io/maidol-official/assets/icon-mochitora.png"><link rel="stylesheet" href="css/style.css"></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!"></a><button class="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button><nav><a href="index.html">トップ</a><a href="characters.html">キャラクター</a><a href="story.html">ストーリー</a><a href="diagnosis.html">メイドル診断</a><a href="omikuji.html" class=on>おみくじ</a><a href="sns.html">公式SNS</a></nav></div></header><main class="wrap"><div class="page-head"><h1>メイドルおみくじ</h1><p class="sub"><span class="nb">今日のあなたにぴったりの運勢は？</span><br><span class="nb">メイドルと一緒に運試し♡</span></p></div>
+<div class="panel" id="omi-hero"><img class="omi-logo" src="https://chouchoucreampuff.github.io/maidol-official/assets/logo.png" alt="萌え萌え♡きゅ〜と メイドル!!">
+<div class="cast small">
+<figure class="back c-knife"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/knife.png" alt="ないふ"><figcaption>ないふ</figcaption></figure>
+<figure class="front c-fork"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/fork.png" alt="ふぉーく"><figcaption>ふぉーく</figcaption></figure>
+<figure class="mochi"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/mochitora.png" alt="もちとら"><figcaption>もちとら</figcaption></figure>
+<figure class="front c-spoon"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/spoon.png" alt="すぷーん"><figcaption>すぷーん</figcaption></figure>
+<figure class="back c-hashi"><img src="https://chouchoucreampuff.github.io/maidol-official/assets/hashi.png" alt="はし"><figcaption>はし</figcaption></figure>
+</div>
+<button class="btn btn-ribbon" id="omi-draw" type="button"><span class="nb">おみくじを引く♡</span></button><p style="margin-top:14px;color:var(--muted);font-weight:700">何が出るかはお楽しみ！</p></div>
+<div class="panel" id="omi-result" hidden><p class="fortune" id="o-fortune"></p>
 <div class="result-card"><img id="o-img" src="" alt=""><h3 id="o-name"></h3><div class="msg"><p id="o-msg"></p></div>
 <div class="menu-rec"><small>今日のおすすめメニュー</small><br><b id="o-menu"></b><p id="o-menu-c"></p></div></div>
-<div class="actions"><button class="btn btn-main" id="omi-retry" type="button">もう一度引く ♡</button>
-<a class="btn btn-sub" id="o-share" href="#" target="_blank" rel="noopener">Xで結果をシェア</a>
-<a class="btn btn-sub" href="index.html">トップページへ戻る</a></div></div></main><footer><div class="wrap"><img class="flogo" src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!">
+<div class="actions"><button class="btn btn-ribbon" id="omi-retry" type="button"><span class="nb">もう一度引く♡</span></button>
+<a class="btn btn-tag" style="background:var(--blue)" id="o-share" href="#" target="_blank" rel="noopener">Xで結果をシェア</a>
+<a class="btn btn-under" href="index.html">トップページへ戻る</a></div></div></main><footer><div class="wrap"><img class="flogo" src="https://chouchoucreampuff.github.io/maidol-official/assets/mini-logo.png" alt="メイドル!!">
 <p>萌え萌え♡きゅ～と メイドル!!</p>
 <div class="flinks"><a href="characters.html">キャラクター</a><a href="story.html">ストーリー</a><a href="diagnosis.html">メイドル診断</a><a href="omikuji.html">おみくじ</a><a href="sns.html">公式SNS</a><a href="terms.html">利用規約</a></div>
 <small>© 2026 かとらりびより</small></div></footer>
