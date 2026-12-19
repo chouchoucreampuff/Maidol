@@ -791,3 +791,115 @@ footer::before{background:radial-gradient(circle at 12px 24px,transparent 13px,#
   .banner a::after,.door::after{display:none}
   .banner a:hover,.door:hover{transform:none}
 }
+
+/* ============================================================
+   v6 参考レイアウト反映（配置のみ参考・配色は淡いパステル維持）
+   アイコン付きタブ型ナビ / 右キャッチのメインビジュアル /
+   クイックナビ4カード / 最新情報＋SNS横並び
+   ============================================================ */
+/* ナビ: アイコン付きタブ型ボタン */
+.nav nav a{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.82);
+  border:2px solid #ffe0ee;border-radius:18px;padding:8px 18px;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.9),var(--shadow-s)}
+.nav nav a::before{font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.02em;line-height:1}
+.nav nav a:nth-child(1)::before{content:"♡";color:#ff7fb0}
+.nav nav a:nth-child(2)::before{content:"♠";color:#7db4ff}
+.nav nav a:nth-child(3)::before{content:"♛";color:var(--gold)}
+.nav nav a:nth-child(4)::before{content:"♢";color:#ffba66}
+.nav nav a:nth-child(5)::before{content:"★";color:#93c96e}
+.nav nav a:nth-child(6)::before{content:"♣";color:#b79ced}
+.nav nav a.on{border-color:#fff}
+.nav nav a.on::before{color:#fff}
+
+/* メインビジュアル: 左キャラ / 右キャッチコピー */
+.hero-in{display:grid;grid-template-columns:1.55fr 1fr;align-items:end;gap:8px;
+  max-width:1240px;padding:30px 24px 0;text-align:left}
+.hero-stage{position:relative;min-width:0}
+.hero-stage .cast{max-width:none;margin:0}
+.hero-stage .cast img{height:clamp(340px,40vw,560px)}
+.hero-stage .hero-mochi{right:-6px;bottom:44px}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:0 4px 54px}
+.hero-copy .logo{width:min(340px,80%);margin:12px auto 4px}
+.hero-catch{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;
+  font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.35;color:#c25485;
+  text-shadow:2.5px 2.5px 0 #fff,-2.5px 2.5px 0 #fff,2.5px -2.5px 0 #fff,-2.5px -2.5px 0 #fff,
+              0 6px 0 rgba(232,93,151,.15)}
+.hero-sub{margin-top:14px;font-weight:700;font-size:clamp(.95rem,1.6vw,1.08rem);color:#7a5a6c;line-height:1.8}
+.hero-copy .hero-cta{flex-direction:column;padding:24px 0 0;gap:14px}
+.hero-copy .hero-cta .btn{width:min(330px,100%)}
+
+/* クイックナビ4カード */
+.quick-wrap{margin-top:-6px;position:relative;z-index:5}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.qcard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  background:rgba(255,253,251,.94);border:3px solid #fff;border-radius:28px;
+  padding:26px 18px 24px;box-shadow:var(--shadow);transition:transform .2s}
+.qcard:hover{transform:translateY(-7px)}
+.qcard::before{content:"";position:absolute;inset:7px;border:1.5px dashed #f6c9dd;
+  border-radius:22px;pointer-events:none}
+.q-story{outline:2px solid #ffd3e6}.q-chara{outline:2px solid #cfdfff}
+.q-game{outline:2px solid #ffe3ba}.q-mini{outline:2px solid #d8f0d0}
+.q-icon{font-family:'Quicksand',sans-serif;font-weight:700;font-size:2rem;line-height:1}
+.q-story .q-icon{color:#ff7fb0}.q-chara .q-icon{color:#7db4ff}
+.q-game .q-icon{color:#ffba66}.q-mini .q-icon{color:#93c96e}
+.qcard h3{font-weight:900;font-size:1.42rem;margin:6px 0 4px;color:#8a4a6b}
+.qcard p{font-weight:700;font-size:.94rem;color:#7a5a6c;line-height:1.65}
+.q-art{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:118px;margin:10px 0 16px}
+.q-art img{height:118px;width:auto;object-fit:contain}
+.q-chara .q-art img{height:62px;width:62px;border-radius:50%;object-fit:cover;background:var(--soft);
+  border:3px solid #fff;outline:2.5px solid #ffe0ee;align-self:center}
+.q-cards{gap:14px;align-items:center}
+.mini-card{position:relative;width:66px;height:92px;border-radius:10px;background:#fff;
+  border:2px solid #f6d7e6;box-shadow:0 10px 20px rgba(120,80,105,.16);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;
+  font-family:'Quicksand',sans-serif;color:#ff7fb0;transform:rotate(-7deg)}
+.mini-card.alt{color:#ffba66;transform:rotate(7deg)}
+.mini-card small{position:absolute;top:4px;left:7px;font-size:.7rem}
+.q-go{margin-top:auto;color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;
+  padding:10px 36px;border-radius:999px;position:relative;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 8px 18px rgba(120,80,105,.22)}
+.q-story .q-go{background:linear-gradient(180deg,#ffa8c9,#ff7fb0)}
+.q-chara .q-go{background:linear-gradient(180deg,#a9ccff,#7db4ff)}
+.q-game .q-go{background:linear-gradient(180deg,#ffd09a,#ffba66)}
+.q-mini .q-go{background:linear-gradient(180deg,#bfe3a1,#93c96e)}
+
+/* 最新情報＋SNS 横並び */
+.news-sns{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}
+.ns-col .sec-head{text-align:left;margin-bottom:30px}
+.ns-col .sec-head .suits{justify-content:flex-start}
+.ns-col .sec-head .suits::before{display:none}
+.ns-col .news{max-width:none}
+.ns-col .news-row{grid-template-columns:76px auto 1fr;gap:12px}
+.ns-col .news-go{grid-column:3;justify-self:end}
+.ns-col .sns-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.ns-col .sns-card{padding:22px 14px 20px}
+.ns-col .sns-card img{width:64px;height:64px}
+.ns-col .sns-card p{font-size:.88rem}
+
+@media(max-width:1020px){
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .news-sns{grid-template-columns:1fr;gap:8px}
+  .ns-col .sec-head{text-align:center}
+  .ns-col .sec-head .suits{justify-content:center}
+  .ns-col .sec-head .suits::before{display:block}
+}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:26px 14px 0;text-align:center}
+  .hero-copy{order:-1;padding:0 6px 6px}
+  .hero-copy .logo{width:min(300px,76vw)}
+  .hero-copy .hero-cta{flex-direction:row;padding:18px 0 4px}
+  .hero-copy .hero-cta .btn{width:min(320px,92%)}
+  .hero-stage .cast img{height:56vw}
+  .hero-stage .hero-mochi{right:2%;bottom:40px}
+  .nav nav a{justify-content:center}
+}
+@media(max-width:600px){
+  .quick{gap:14px}
+  .qcard{padding:22px 12px 20px}
+  .qcard h3{font-size:1.22rem}
+  .q-art{height:96px}.q-art img{height:96px}
+  .q-chara .q-art img{height:48px;width:48px}
+  .mini-card{width:56px;height:78px}
+  .ns-col .news-row{grid-template-columns:auto 1fr}
+  .ns-col .news-go{grid-column:1/-1;justify-self:start}
+}
