@@ -1,11 +1,11 @@
 "use strict";
 const ASSETS="https://chouchoucreampuff.github.io/maidol-official/assets/";
 const CHARS={
- spoon:{name:"すぷーん",real:"蘭莉 澄香",line:"優しさひとさじ、すぷーんです♪",suit:"♥",suitCls:"suit-red",colorL:"#ffb3c8",tag:"レッド担当",color:"#f2607e",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
- fork:{name:"ふぉーく",real:"加藤 文乃",line:"ときめきひとくち、ふぉーくです！",suit:"♠",suitCls:"suit-blue",colorL:"#a8d8ff",tag:"ブルー担当",color:"#4a90e8",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
- hashi:{name:"はし",real:"橋本 はづき",line:"ほっこりひといき、はしです。",suit:"♣",suitCls:"suit-green",colorL:"#b8ecc8",tag:"グリーン担当",color:"#4fae7e",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
- knife:{name:"ないふ",real:"刀根 夏芽",line:"元気をひときれ、ないふで〜す！",suit:"♦",suitCls:"suit-orange",colorL:"#ffd3a3",tag:"オレンジ担当",color:"#f59a4a",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
- mochitora:{name:"もちとら",real:"",line:"",suit:"♥",suitCls:"suit-red",colorL:"#ffb3d1",tag:"メイドルのマスコット",color:"#ff8fb8",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
+ spoon:{name:"すぷーん",real:"蘭莉 澄香",line:"優しさひとさじ、すぷーんです♪",suit:"♥",suitCls:"suit-red",colorL:"#FFADD3",tag:"レッド担当",color:"#f2607e",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
+ fork:{name:"ふぉーく",real:"加藤 文乃",line:"ときめきひとくち、ふぉーくです！",suit:"♠",suitCls:"suit-blue",colorL:"#A9DEF9",tag:"ブルー担当",color:"#4a90e8",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
+ hashi:{name:"はし",real:"橋本 はづき",line:"ほっこりひといき、はしです。",suit:"♣",suitCls:"suit-green",colorL:"#D0F4DE",tag:"グリーン担当",color:"#4fae7e",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
+ knife:{name:"ないふ",real:"刀根 夏芽",line:"元気をひときれ、ないふで〜す！",suit:"♦",suitCls:"suit-orange",colorL:"#FCF6BD",tag:"オレンジ担当",color:"#f59a4a",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
+ mochitora:{name:"もちとら",real:"",line:"",suit:"♥",suitCls:"suit-red",colorL:"#FFADD3",tag:"メイドルのマスコット",color:"#ff8fb8",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
 };
 /* menu */
 const burger=document.querySelector(".burger"),navEl=document.querySelector(".nav nav");
@@ -17,7 +17,7 @@ if(tabs.length){
   tabs.forEach(t=>{t.classList.toggle("on",t.dataset.ch===key);t.style.setProperty("--ch",CHARS[t.dataset.ch].color);});
   const prof=document.querySelector(".profile");
   prof.style.setProperty("--ch",c.color);prof.style.setProperty("--ch-l",c.colorL);
-  const art=document.getElementById("p-art");art.style.background=`linear-gradient(180deg,${c.colorL}66,#fff 84%)`;
+  const art=document.getElementById("p-art");art.style.background=`linear-gradient(135deg,${c.colorL}66,#fff 84%)`;
   const suit=document.getElementById("p-suit");suit.textContent=c.suit;suit.className="suit "+c.suitCls;
   document.getElementById("p-line").textContent=c.line;
   document.getElementById("p-img").src=ASSETS+key+".png";
