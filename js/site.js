@@ -2,11 +2,11 @@
 const ASSETS="https://chouchoucreampuff.github.io/maidol-official/assets/";
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const CHARS={
- spoon:{name:"すぷーん",real:"蘭莉 澄香",line:"優しさひとさじ、すぷーんです♪",suit:"♥",tag:"レッド担当",color:"#f0445e",bg:"linear-gradient(160deg,#ffd3e0,#ff8fab)",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
- fork:{name:"ふぉーく",real:"加藤 文乃",line:"ときめきひとくち、ふぉーくです！",suit:"♠",tag:"ブルー担当",color:"#2f7fe0",bg:"linear-gradient(160deg,#c2e4ff,#6db3f2)",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
- hashi:{name:"はし",real:"橋本 はづき",line:"ほっこりひといき、はしです。",suit:"♣",tag:"グリーン担当",color:"#37a86b",bg:"linear-gradient(160deg,#c8f2dc,#6fd3a0)",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
- knife:{name:"ないふ",real:"刀根 夏芽",line:"元気をひときれ、ないふで〜す！",suit:"♦",tag:"オレンジ担当",color:"#f5821f",bg:"linear-gradient(160deg,#ffe3c2,#ffab5e)",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
- mochitora:{name:"もちとら",real:"",line:"",suit:"♥",tag:"メイドルのマスコット",color:"#ff6fa5",bg:"linear-gradient(160deg,#ffe3ef,#ffb3d1)",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
+ spoon:{name:"すぷーん",real:"蘭莉 澄香",line:"優しさひとさじ、すぷーんです♪",suit:"heart",tag:"レッド担当",color:"#FF5C7A",bg:"radial-gradient(circle at 50% 30%,#fff,#FFD9E4 82%)",grade:"高校2年生",club:"家庭部",birthday:"11/21",col:"RED",food:"いちご",hobby:"お菓子作り",fav:"ぬいぐるみ",desc:"ふんわり優しい、蘭莉財閥のお嬢様。かわいいものが好きで、ふぉーくとは大の仲良し！"},
+ fork:{name:"ふぉーく",real:"加藤 文乃",line:"ときめきひとくち、ふぉーくです！",suit:"spade",tag:"ブルー担当",color:"#4DA6FF",bg:"radial-gradient(circle at 50% 30%,#fff,#D6EBFF 82%)",grade:"高校2年生",club:"陸上部",birthday:"8/8",col:"BLUE",food:"ツナおにぎり",hobby:"ランニング",fav:"おしゃれ",desc:"自分らしさを大切にする、サブカル好きの女の子。おばあちゃんと二人暮らし。すぷーんとは大の仲良し！"},
+ hashi:{name:"はし",real:"橋本 はづき",line:"ほっこりひといき、はしです。",suit:"club",tag:"グリーン担当",color:"#5FD68A",bg:"radial-gradient(circle at 50% 30%,#fff,#DDF7E8 82%)",grade:"高校1年生",club:"茶道部",birthday:"5/11",col:"GREEN",food:"お茶漬け",hobby:"お茶会",fav:"お茶全般",desc:"和菓子屋の一人娘。大人しそうに見えるが、お茶への情熱は人一倍。"},
+ knife:{name:"ないふ",real:"刀根 夏芽",line:"元気をひときれ、ないふで〜す！",suit:"diamond",tag:"オレンジ担当",color:"#FFB84D",bg:"radial-gradient(circle at 50% 30%,#fff,#FFEED6 82%)",grade:"高校3年生",club:"ダンス部",birthday:"2/9",col:"ORANGE",food:"クレープ",hobby:"コスメ収集",fav:"ダンス",desc:"明るく元気なムードメーカー。アイドル志望で、日々の練習は欠かさない。"},
+ mochitora:{name:"もちとら",real:"",line:"",suit:"heart",tag:"メイドルのマスコット",color:"#FF689A",bg:"radial-gradient(circle at 50% 30%,#fff,#FFEAF5 82%)",grade:"3さい",club:"―",birthday:"4/13",col:"WHITE",food:"ケーキ",hobby:"おさんぽ",fav:"マスター",desc:"まるまるふっくら、もちもちの白いトラ。メイドルのみんなを見守るマスコット。"}
 };
 /* header + menu */
 const header=document.querySelector("header");
@@ -17,13 +17,16 @@ if(burger)burger.addEventListener("click",()=>{
  burger.setAttribute("aria-expanded",o);});
 if(navEl)navEl.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
  navEl.classList.remove("open");burger.classList.remove("open");}));
-/* sparkles */
+/* sparkles: CSS shapes, scroll parallax */
 if(!REDUCED){const box=document.createElement("div");box.className="sparkles";box.setAttribute("aria-hidden","true");
- const glyphs=["✦","✧","♥","✦"];
- for(let i=0;i<24;i++){const el=document.createElement("i");el.textContent=glyphs[i%4];
-  el.style.left=(Math.random()*98)+"vw";el.style.top=(Math.random()*96)+"vh";
-  el.style.fontSize=(9+Math.random()*14)+"px";el.style.animationDelay=(Math.random()*3.4)+"s";
-  el.style.animationDuration=(2.8+Math.random()*2.6)+"s";box.appendChild(el);}
+ box.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden";
+ for(let i=0;i<22;i++){const el=document.createElement("span");el.className="spark";
+  const s=9+Math.random()*15;
+  el.style.left=(Math.random()*97)+"vw";el.style.top=(Math.random()*94)+"vh";
+  el.style.width=s+"px";el.style.height=s+"px";
+  el.style.animationDelay=(Math.random()*3.4)+"s";
+  el.style.animationDuration=(2.8+Math.random()*2.6)+"s";
+  el.dataset.depth=(0.15+Math.random()*0.5).toFixed(2);box.appendChild(el);}
  document.body.prepend(box);}
 /* reveal */
 const rvEls=document.querySelectorAll(".rv");
@@ -37,7 +40,7 @@ if(layers.length&&!REDUCED){
  let tx=0,ty=0,cx=0,cy=0;
  addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
  (function loop(){cx+=(tx-cx)*.045;cy+=(ty-cy)*.045;
-  const sy=Math.min(scrollY,900);
+  const sy=Math.min(scrollY,1400);
   layers.forEach(el=>{const d=+el.dataset.depth;
    const base=el.classList.contains("mochi")?"translateX(-50%) ":"";
    el.style.transform=base+`translate3d(${(-cx*d*22).toFixed(1)}px,${(-cy*d*12+sy*d*.16).toFixed(1)}px,0)`;});
@@ -52,12 +55,12 @@ if(tabs.length){
   const prof=document.querySelector(".profile");
   prof.style.setProperty("--ch",c.color);
   document.getElementById("p-art").style.background=c.bg;
-  document.getElementById("p-suit").textContent=c.suit;
+  const ps=document.getElementById("p-suit");ps.className="p-suit suit-ic s-"+c.suit;ps.style.color=c.color;
   document.getElementById("p-line").textContent=c.line;
   const img=document.getElementById("p-img");img.src=ASSETS+key+".png";img.alt=c.name;
   document.getElementById("p-name").textContent=c.name;
   document.getElementById("p-full").textContent=c.real;
-  const tag=document.getElementById("p-tag");tag.textContent=c.tag;tag.style.background=c.color;
+  const tag=document.getElementById("p-tag");tag.innerHTML='<span class="suit-ic s-'+c.suit+'"></span>'+c.tag;tag.style.background=c.color;
   document.getElementById("p-desc").textContent=c.desc;
   [["p-grade",c.grade],["p-club",c.club],["p-birthday",c.birthday],["p-color",c.col],
    ["p-food",c.food],["p-hobby",c.hobby],["p-fav",c.fav]]
